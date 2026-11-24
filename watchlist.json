@@ -4,8 +4,8 @@
     "NBIS",
     "SMCI",
     "AVGO",
-    "WDC",
     "NVDA",
+    "WDC",
     "CLS",
     "ORCL",
     "MRVL",
@@ -17,11 +17,11 @@
     "NNE",
     "TLN",
     "CCJ",
+    "VST",
     "UEC",
     "NXE",
-    "VST",
     "LEU",
-    "BWXT"
+    "NRG"
   ],
   "ROBOTICS": [
     "ASTS",
@@ -39,12 +39,12 @@
     "RXRX",
     "CRSP",
     "PRME",
-    "BBIO",
     "HIMS",
     "NAUT",
-    "ARVN",
-    "ALNY",
     "IONS",
-    "EDIT"
+    "ALNY",
+    "EDIT",
+    "ARVN",
+    "TEM"
   ]
 }
