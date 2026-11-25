@@ -6,10 +6,10 @@
     "AVGO",
     "NVDA",
     "WDC",
+    "LRCX",
     "CLS",
     "ORCL",
-    "MRVL",
-    "PLTR"
+    "MRVL"
   ],
   "POWER": [
     "BE",
@@ -30,21 +30,21 @@
     "LUNR",
     "SERV",
     "AUR",
+    "TER",
     "AEVA",
     "PL",
-    "TER",
     "RKLB"
   ],
   "BIOTECH": [
-    "RXRX",
     "CRSP",
+    "RXRX",
     "PRME",
-    "HIMS",
     "NAUT",
+    "HIMS",
     "IONS",
     "ALNY",
-    "EDIT",
     "ARVN",
+    "EDIT",
     "TEM"
   ]
 }
