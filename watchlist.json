@@ -3,24 +3,24 @@
     "MU",
     "NBIS",
     "SMCI",
-    "AVGO",
     "NVDA",
+    "AVGO",
     "WDC",
-    "LRCX",
     "CLS",
     "ORCL",
-    "MRVL"
+    "MRVL",
+    "LRCX"
   ],
   "POWER": [
     "BE",
     "OKLO",
     "NNE",
     "TLN",
-    "CCJ",
     "UEC",
     "NXE",
     "VST",
     "LEU",
+    "CCJ",
     "NRG"
   ],
   "ROBOTICS": [
@@ -31,8 +31,8 @@
     "SERV",
     "AUR",
     "AEVA",
-    "TER",
     "PL",
+    "TER",
     "RKLB"
   ],
   "BIOTECH": [
