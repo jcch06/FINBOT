@@ -4,30 +4,30 @@
     "NBIS",
     "SMCI",
     "NVDA",
-    "AVGO",
-    "CLS",
     "ORCL",
-    "MRVL",
+    "CLS",
+    "AVGO",
     "LRCX",
-    "WDC"
+    "WDC",
+    "MRVL"
   ],
   "POWER": [
-    "BE",
     "OKLO",
+    "BE",
     "NNE",
-    "TLN",
     "UEC",
     "NXE",
+    "TLN",
     "LEU",
     "VST",
     "CCJ",
-    "NRG"
+    "SMR"
   ],
   "ROBOTICS": [
     "ONDS",
-    "ASTS",
     "JOBY",
     "LUNR",
+    "ASTS",
     "SERV",
     "AUR",
     "AEVA",
@@ -38,13 +38,13 @@
   "BIOTECH": [
     "RXRX",
     "CRSP",
+    "BBIO",
     "PRME",
-    "NAUT",
     "HIMS",
-    "IONS",
+    "NAUT",
     "ARVN",
+    "IONS",
     "ALNY",
-    "EDIT",
-    "TEM"
+    "EDIT"
   ]
 }
