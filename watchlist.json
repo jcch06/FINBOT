@@ -7,9 +7,9 @@
     "ORCL",
     "CLS",
     "AVGO",
-    "LRCX",
     "WDC",
-    "MRVL"
+    "LRCX",
+    "PLTR"
   ],
   "POWER": [
     "OKLO",
@@ -19,8 +19,8 @@
     "NXE",
     "TLN",
     "LEU",
-    "VST",
     "CCJ",
+    "VST",
     "SMR"
   ],
   "ROBOTICS": [
@@ -41,10 +41,10 @@
     "BBIO",
     "PRME",
     "HIMS",
-    "NAUT",
-    "ARVN",
     "IONS",
     "ALNY",
+    "NAUT",
+    "ARVN",
     "EDIT"
   ]
 }
