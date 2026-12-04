@@ -2,32 +2,32 @@
   "COMPUTE": [
     "MU",
     "NBIS",
-    "SMCI",
     "NVDA",
-    "ORCL",
-    "CLS",
+    "SMCI",
     "AVGO",
+    "CLS",
+    "ORCL",
     "WDC",
     "LRCX",
-    "PLTR"
+    "ARM"
   ],
   "POWER": [
-    "OKLO",
     "BE",
+    "OKLO",
     "NNE",
     "UEC",
     "NXE",
     "TLN",
     "LEU",
-    "CCJ",
     "VST",
+    "CCJ",
     "SMR"
   ],
   "ROBOTICS": [
     "ONDS",
+    "ASTS",
     "JOBY",
     "LUNR",
-    "ASTS",
     "SERV",
     "AUR",
     "AEVA",
@@ -42,9 +42,9 @@
     "PRME",
     "HIMS",
     "IONS",
-    "ALNY",
     "NAUT",
-    "ARVN",
-    "EDIT"
+    "EDIT",
+    "ALNY",
+    "ARVN"
   ]
 }
