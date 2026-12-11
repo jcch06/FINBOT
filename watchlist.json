@@ -2,49 +2,49 @@
   "COMPUTE": [
     "MU",
     "NBIS",
-    "PLTR",
     "NVDA",
     "SMCI",
+    "LRCX",
     "AVGO",
-    "DELL",
-    "ANET",
-    "ARM",
+    "WDC",
+    "CLS",
+    "ORCL",
     "TSM"
   ],
   "POWER": [
     "BE",
+    "OKLO",
+    "NNE",
     "TLN",
-    "WMB",
-    "PWR",
-    "CEG",
+    "UEC",
+    "NXE",
+    "LEU",
+    "CCJ",
     "VST",
-    "ETN",
-    "NEE",
-    "SO",
-    "AEP"
+    "GEV"
   ],
   "ROBOTICS": [
-    "KRKNF",
     "ASTS",
     "ONDS",
     "JOBY",
     "LUNR",
     "SERV",
     "AUR",
-    "TER",
     "AEVA",
-    "PL"
+    "PL",
+    "TER",
+    "OUST"
   ],
   "BIOTECH": [
+    "RXRX",
+    "CRSP",
     "BBIO",
     "PRME",
-    "CRSP",
-    "RXRX",
-    "ROIV",
     "HIMS",
-    "RPRX",
     "NAUT",
-    "NTRA",
+    "IONS",
+    "ARVN",
+    "EDIT",
     "ALNY"
   ]
 }
