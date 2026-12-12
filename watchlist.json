@@ -1,15 +1,15 @@
 {
   "COMPUTE": [
-    "MU",
     "NBIS",
-    "NVDA",
+    "MU",
     "SMCI",
+    "NVDA",
     "LRCX",
-    "AVGO",
-    "WDC",
     "CLS",
     "ORCL",
-    "TSM"
+    "WDC",
+    "TSM",
+    "AVGO"
   ],
   "POWER": [
     "BE",
@@ -19,8 +19,8 @@
     "UEC",
     "NXE",
     "LEU",
-    "CCJ",
     "VST",
+    "CCJ",
     "GEV"
   ],
   "ROBOTICS": [
@@ -31,8 +31,8 @@
     "SERV",
     "AUR",
     "AEVA",
-    "PL",
     "TER",
+    "PL",
     "OUST"
   ],
   "BIOTECH": [
@@ -44,7 +44,7 @@
     "NAUT",
     "IONS",
     "ARVN",
-    "EDIT",
-    "ALNY"
+    "ALNY",
+    "EDIT"
   ]
 }
