@@ -7,9 +7,9 @@
     "LRCX",
     "CLS",
     "ORCL",
-    "WDC",
     "TSM",
-    "AVGO"
+    "AVGO",
+    "ARM"
   ],
   "POWER": [
     "BE",
@@ -19,8 +19,8 @@
     "UEC",
     "NXE",
     "LEU",
-    "VST",
     "CCJ",
+    "VST",
     "GEV"
   ],
   "ROBOTICS": [
@@ -31,19 +31,19 @@
     "SERV",
     "AUR",
     "AEVA",
-    "TER",
+    "OUST",
     "PL",
-    "OUST"
+    "TER"
   ],
   "BIOTECH": [
-    "RXRX",
     "CRSP",
-    "BBIO",
+    "RXRX",
     "PRME",
+    "BBIO",
     "HIMS",
-    "NAUT",
-    "IONS",
     "ARVN",
+    "IONS",
+    "NAUT",
     "ALNY",
     "EDIT"
   ]
