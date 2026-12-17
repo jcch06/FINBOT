@@ -5,19 +5,19 @@
     "NVDA",
     "SMCI",
     "CLS",
-    "LRCX",
     "TSM",
-    "ORCL",
+    "LRCX",
     "AVGO",
+    "ORCL",
     "AMAT"
   ],
   "POWER": [
     "BE",
     "OKLO",
     "NNE",
-    "TLN",
     "UEC",
     "NXE",
+    "TLN",
     "LEU",
     "CCJ",
     "VST",
@@ -33,18 +33,18 @@
     "AEVA",
     "PL",
     "OUST",
-    "TER"
+    "KTOS"
   ],
   "BIOTECH": [
     "CRSP",
     "RXRX",
-    "PRME",
     "BBIO",
+    "PRME",
     "HIMS",
     "ARVN",
     "IONS",
-    "NAUT",
     "ALNY",
-    "EDIT"
+    "EDIT",
+    "ROIV"
   ]
 }
