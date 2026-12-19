@@ -55,9 +55,9 @@ def main():
     # Model selector from CLI
     model_override = None
     if "--pro" in sys.argv:
-        model_override = "gemini-2.5-pro"
+        model_override = "gemini-3.1-pro-preview"
     elif "--flash" in sys.argv:
-        model_override = "gemini-2.5-flash"
+        model_override = "gemini-3.8-flash"
 
     # 2. Tier 1: Deterministic Data Ingestion (build_dossier.py)
     logger.info("[Tier 1] Ingesting market data & Alpaca account state (build_dossier.py)...")
@@ -88,6 +88,7 @@ def main():
     oms = RiskEngineOMS(
         portfolio_state_file="portfolio_state.json",
         allocation_payload_file="oms_payload.json",
+        dossier_file="dossier.json",
         broker=broker_target,
         execution_mode=execution_mode,
         max_consolidated_ai_cap=0.70,
@@ -115,12 +116,15 @@ def main():
 
     logger.info("Order tickets batch saved to executed_orders_batch.json.")
 
-    # 5. Broker Execution (si drapeau --execute ou variable AUTO_EXECUTE=true)
-    auto_execute = ("--execute" in sys.argv) or (os.getenv("AUTO_EXECUTE", "false").lower() == "true")
+    # 5. Broker Execution (si drapeau --execute ou variable AUTO_EXECUTE=true, sauf si --dry-run)
+    is_dry_run = "--dry-run" in sys.argv
+    auto_execute = (not is_dry_run) and (("--execute" in sys.argv) or (os.getenv("AUTO_EXECUTE", "false").lower() == "true"))
     if auto_execute and audit_result.get("total_orders_generated", 0) > 0:
         logger.info("[Tier 3 Execution] Envoi des ordres à Alpaca Paper Trading...")
         from execute_orders import execute_orders_on_alpaca
         execute_orders_on_alpaca("executed_orders_batch.json", dry_run=False)
+    elif is_dry_run:
+        logger.info("[Mode DRY-RUN] Aucun ordre envoyé à Alpaca.")
 
     # 6. Notification WhatsApp sortante (si Twilio est configuré)
     try:

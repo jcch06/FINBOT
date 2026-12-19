@@ -3,9 +3,9 @@
 TIER 2: ANALYTICAL REASONING & ALLOCATION ENGINE (HYBRIDE FLASH / PRO)
 =============================================================================
 Auteur       : Quantitative Research & Portfolio Architecture Agent
-Description  : Jonglage dynamique entre Gemini 2.5 Flash (routine quotidienne 0$)
-               et Gemini 2.5 Pro (comité d'arbitrage & hurdle rate) pour optimiser
-               les crédits tout en maximisant la rigueur décisionnelle.
+Description  : Jonglage dynamique entre Gemini Flash (routine quotidienne)
+               et Gemini Pro (comité d'arbitrage & hurdle rate lors de rotations)
+               via l'API v1beta pour garantir l'accès aux modèles Pro récents.
 =============================================================================
 """
 
@@ -22,15 +22,20 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("RunAgent")
 
+DEFAULT_FLASH_MODEL = "gemini-3.8-flash"
+DEFAULT_PRO_MODEL = "gemini-3.1-pro-preview"
+FALLBACK_PRO_MODEL = "gemini-pro-latest"
+
 SYSTEM_PROMPT = """You are the Lead Portfolio Analyst and Allocation Agent for an automated quantitative portfolio covering AI Infrastructure (Compute), Power/Energy, Robotics, and Biotech/Genomics.
 
 CORE MANDATES:
-1. Concentration: exactly 10 positions max (High Conviction Pure Meritocracy). Minimum 10.0% cash buffer (e.g. 12.0% cash, 88.0% invested capital).
-2. Anti-FOMO De-risking: Strictly reject or exclude any ticker with RSI(14) > 72.0 or Distance to EMA20 > 2.8 ATR (e.g. TSM, AMD, VST, TLN).
-3. Pure Quantitative Hurdle Rate: Select the top 10 best stocks in the entire universe based purely on merit: fundamental moat, revenue growth, gross margins, valuation upside, clean technicals, and earnings safety. NO FORCED HOLDINGS. Every ticker must justify its inclusion.
-4. Falsification First: Every thesis must have an explicit stop loss price (at least 1.8 * ATR14 below price) and a fundamental invalidation trigger.
-5. Single stock max weight: 0.10 (10.0%). Min entry size: 0.05 (5.0%). Target weights around 0.08 to 0.10 (total 0.88).
-6. Institutional & Options Smart Money Surveillance: Leverage `institutional_and_options_layer` in the instruction dossier (Put/Call volume ratio, Options Sentiment, Top Institutional 13F holders like BlackRock, Vanguard, State Street) to confirm institutional backing.
+1. Concentration: up to 10 active positions max (High Conviction Pure Meritocracy). Maintain at least a 10.0% cash buffer (target ~12.0% cash, ~88.0% invested capital).
+2. Anti-FOMO De-risking: Strictly reject or exclude any new entry with RSI(14) > 72.0 or Distance to EMA20 > 2.8 ATR (`is_extended: true`).
+3. Pure Quantitative Hurdle Rate: Select the top 10 best stocks across all 4 sectors (COMPUTE, POWER, ROBOTICS, BIOTECH) based purely on merit: fundamental moat, revenue growth, gross margins, valuation upside, clean technicals, and earnings safety. NO FORCED HOLDINGS. Every ticker must justify its inclusion.
+4. Falsification First: Every active thesis MUST have an explicit `stop_loss_price` strictly BELOW the ticker's `current_price` from `market_technical_layer` (at least `1.8 * atr_14` below `current_price`) and a fundamental invalidation trigger.
+5. Sizing Limits: Single stock max weight is 0.10 (10.0%). Min entry size is 0.05 (5.0%). Sum of active target weights should be around 0.88 (never exceeding 0.90).
+6. Institutional & Options Smart Money Surveillance: Leverage `institutional_and_options_layer` in the instruction dossier (Put/Call volume ratio, Options Sentiment, Top Institutional 13F holders) to confirm institutional backing.
+7. Complete Portfolio Accounting: EVERY ticker currently held in `account_context.positions` MUST be explicitly listed in `allocations` — either kept (`HOLD`, `ADD`, `TRIM`) or explicitly liquidated (`EXIT` with `target_weight: 0.0`). Never silently omit an existing holding.
 
 You MUST output ONLY a strictly valid JSON object adhering to this schema:
 {
@@ -39,7 +44,7 @@ You MUST output ONLY a strictly valid JSON object adhering to this schema:
     "proposed_invested_capital_ratio": 0.88,
     "proposed_cash_ratio": 0.12,
     "active_positions_count": 10,
-    "turnover_intent_ratio": 0.88
+    "turnover_intent_ratio": 0.25
   },
   "allocations": [
     {
@@ -71,14 +76,23 @@ You MUST output ONLY a strictly valid JSON object adhering to this schema:
 }
 """
 
+
 def call_gemini(model_name: str, dossier_data: dict, api_key: str) -> dict:
     from google import genai
     from google.genai import types
 
-    logger.info(f"Envoi du dossier d'instructions à {model_name}...")
-    client = genai.Client(api_key=api_key)
+    logger.info(f"Envoi du dossier d'instructions à {model_name} (API v1beta)...")
+    # v1beta est requis pour les modèles preview/latest (ex: gemini-3.1-pro-preview) sur google-genai >= 3.x
+    client = genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(api_version="v1beta")
+    )
 
-    user_content = f"Instruction Dossier:\n```json\n{json.dumps(dossier_data, indent=2)}\n```\n\nGenerate the complete quantitative allocation intents JSON payload adhering strictly to the schema."
+    user_content = (
+        f"Instruction Dossier:\n```json\n{json.dumps(dossier_data, indent=2)}\n```\n\n"
+        f"Generate the complete quantitative allocation intents JSON payload adhering strictly to the schema. "
+        f"Use current UTC timestamp '{dossier_data.get('dossier_timestamp')}' for session_timestamp."
+    )
 
     response = client.models.generate_content(
         model=model_name,
@@ -93,10 +107,15 @@ def call_gemini(model_name: str, dossier_data: dict, api_key: str) -> dict:
     payload_text = response.text.strip()
     if payload_text.startswith("```json"):
         payload_text = payload_text[7:]
+    if payload_text.startswith("```"):
+        payload_text = payload_text[3:]
     if payload_text.endswith("```"):
         payload_text = payload_text[:-3]
 
-    return json.loads(payload_text)
+    payload = json.loads(payload_text.strip())
+    # Garantir un horodatage UTC frais dans session_timestamp
+    payload["session_timestamp"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return payload
 
 
 def run_agent_reasoning(
@@ -108,20 +127,22 @@ def run_agent_reasoning(
         logger.error(f"{dossier_file} introuvable. Exécutez d'abord build_dossier.py !")
         return
 
-    with open(dossier_file, "r") as f:
+    with open(dossier_file, "r", encoding="utf-8") as f:
         dossier = json.load(f)
 
     gemini_api_key = os.getenv("GEMINI_API_KEY")
+    pro_model = os.getenv("GEMINI_PRO_MODEL", DEFAULT_PRO_MODEL)
+    flash_model = os.getenv("GEMINI_MODEL", DEFAULT_FLASH_MODEL)
 
     # Sélection du modèle : CLI > .env > défaut Flash
     if model_override:
-        target_model = "gemini-3.1-pro-preview" if "pro" in model_override.lower() else "gemini-3.8-flash"
+        target_model = pro_model if "pro" in model_override.lower() else flash_model
     else:
-        target_model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+        target_model = flash_model
 
     auto_escalate = (os.getenv("AUTO_ESCALATE_TO_PRO", "true").lower() == "true")
 
-    logger.info(f"Dossier chargé ({dossier['dossier_timestamp']}). Stratégie de modèle : {target_model}")
+    logger.info(f"Dossier chargé ({dossier['dossier_timestamp']}). Stratégie de modèle : {target_model} (Pro: {pro_model})")
 
     if gemini_api_key and not gemini_api_key.startswith("AIzaSy..."):
         try:
@@ -130,21 +151,27 @@ def run_agent_reasoning(
             payload = call_gemini(target_model, dossier, gemini_api_key)
 
             # 2. Logique d'escalade automatique (Smart Escalation) vers Pro si Flash est sélectionné
-            if target_model == "gemini-3.8-flash" and auto_escalate:
-                turnover_actions = [a for a in payload.get("allocations", []) if a["action"] in ["BUY_NEW", "EXIT"]]
+            if "flash" in target_model.lower() and auto_escalate:
+                turnover_actions = [a for a in payload.get("allocations", []) if a.get("action") in ["BUY_NEW", "EXIT"]]
                 if turnover_actions:
                     logger.info(f"ROTATION D'ACTIFS DETECTEE ({len(turnover_actions)} opérations : {[a['ticker'] for a in turnover_actions]}).")
-                    logger.info("   -> Escalade automatique vers GEMINI PRO pour arbitrage de précision du Hurdle Rate...")
-                    try:
-                        payload_pro = call_gemini("gemini-3.1-pro-preview", dossier, gemini_api_key)
-                        payload = payload_pro
-                        logger.info("Arbitrage Pro validé avec succès.")
-                    except Exception as e_pro:
-                        logger.warning(f"Échec de l'escalade Pro ({e_pro}), maintien du payload Flash.")
+                    logger.info(f"   -> Escalade automatique vers GEMINI PRO ({pro_model}) pour arbitrage de précision du Hurdle Rate...")
+                    pro_ok = False
+                    for candidate_pro in dict.fromkeys([pro_model, FALLBACK_PRO_MODEL]):
+                        try:
+                            payload_pro = call_gemini(candidate_pro, dossier, gemini_api_key)
+                            payload = payload_pro
+                            logger.info(f"Arbitrage Pro ({candidate_pro}) validé avec succès.")
+                            pro_ok = True
+                            break
+                        except Exception as e_pro:
+                            logger.warning(f"Échec de l'escalade vers {candidate_pro} ({e_pro}).")
+                    if not pro_ok:
+                        logger.warning("Maintien du payload Flash suite à l'indisponibilité de l'escalade Pro.")
                 else:
-                    logger.info("Séance calme (Zéro rotation BUY_NEW / EXIT). Payload Flash validé à coût 0,00$.")
+                    logger.info("Séance calme (Zéro rotation BUY_NEW / EXIT). Payload Flash validé.")
 
-            with open(output_payload_file, "w") as f:
+            with open(output_payload_file, "w", encoding="utf-8") as f:
                 json.dump(payload, f, indent=2)
 
             logger.info(f"Payload d'allocation sauvegardé dans '{output_payload_file}'.")
@@ -156,15 +183,15 @@ def run_agent_reasoning(
     # Repli hors-ligne / sandbox
     if os.path.exists(output_payload_file):
         logger.info(f"Mode simulation locale : Utilisation de '{output_payload_file}' existant.")
-        with open(output_payload_file, "r") as f:
+        with open(output_payload_file, "r", encoding="utf-8") as f:
             return json.load(f)
 
 
 if __name__ == "__main__":
     cli_model = None
     if "--pro" in sys.argv:
-        cli_model = "gemini-2.5-pro"
+        cli_model = DEFAULT_PRO_MODEL
     elif "--flash" in sys.argv:
-        cli_model = "gemini-2.5-flash"
+        cli_model = DEFAULT_FLASH_MODEL
 
     run_agent_reasoning(model_override=cli_model)

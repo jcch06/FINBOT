@@ -2,8 +2,8 @@ name: Midday Risk Sentinel & Position Health Check
 
 on:
   schedule:
-    # 16:30 UTC = 12:30 New York (EDT) / 18:30 Paris (CEST) du lundi au vendredi
-    - cron: '30 16 * * 1-5'
+    # 17:13 UTC = 12:13 New York (EST hiver) / 13:13 (EDT été) / 18:13 Paris (hiver)
+    - cron: '13 17 * * 1-5'
   workflow_dispatch: # Permet de lancer un contrôle en direct à tout moment
 
 jobs:

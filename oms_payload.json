@@ -1,15 +1,237 @@
 {
-  "session_timestamp": "2026-10-07T14:36:22Z",
+  "session_timestamp": "2026-12-19T21:41:24Z",
   "portfolio_summary": {
     "proposed_invested_capital_ratio": 0.88,
     "proposed_cash_ratio": 0.12,
     "active_positions_count": 10,
-    "turnover_intent_ratio": 0.06
+    "turnover_intent_ratio": 0.25
   },
   "allocations": [
     {
+      "ticker": "AVGO",
+      "action": "TRIM",
+      "target_weight": 0.09,
+      "sector_bucket": "COMPUTE",
+      "forecasts": {
+        "1_session": "NEUTRAL",
+        "5_session": "BULLISH",
+        "20_session": "BULLISH"
+      },
+      "risk_parameters": {
+        "stop_loss_price": 357.02,
+        "profit_taking_ladder": [
+          {
+            "target_price": 502.07,
+            "trim_fraction": 0.4
+          },
+          {
+            "target_price": 690.0,
+            "trim_fraction": 0.3
+          }
+        ],
+        "time_stop_sessions": 15,
+        "invalidation_trigger": "Loss of AI revenue growth momentum or drop below 50-day SMA."
+      },
+      "analytical_thesis": {
+        "rationale": [
+          "Strong AI revenue doubling guidance",
+          "Institutional backing with 79.56% ownership"
+        ],
+        "counterarguments": [
+          "RSI is approaching overbought at 67.47",
+          "High valuation expectations"
+        ],
+        "hurdle_score_vs_incumbent": 1.1
+      }
+    },
+    {
+      "ticker": "CLS",
+      "action": "ADD",
+      "target_weight": 0.08,
+      "sector_bucket": "COMPUTE",
+      "forecasts": {
+        "1_session": "BULLISH",
+        "5_session": "BULLISH",
+        "20_session": "BULLISH"
+      },
+      "risk_parameters": {
+        "stop_loss_price": 210.87,
+        "profit_taking_ladder": [
+          {
+            "target_price": 450.29,
+            "trim_fraction": 0.4
+          },
+          {
+            "target_price": 535.0,
+            "trim_fraction": 0.3
+          }
+        ],
+        "time_stop_sessions": 15,
+        "invalidation_trigger": "Hyperscaler capex reduction or failure to hold EMA20."
+      },
+      "analytical_thesis": {
+        "rationale": [
+          "84.7% upside to analyst mean target",
+          "Strong Q3 guidance beat and AI infrastructure ramp"
+        ],
+        "counterarguments": [
+          "Low gross margins at 11.46%",
+          "Distance to EMA20 is 10.75%"
+        ],
+        "hurdle_score_vs_incumbent": 1.2
+      }
+    },
+    {
+      "ticker": "TER",
+      "action": "ADD",
+      "target_weight": 0.07,
+      "sector_bucket": "ROBOTICS",
+      "forecasts": {
+        "1_session": "NEUTRAL",
+        "5_session": "BULLISH",
+        "20_session": "BULLISH"
+      },
+      "risk_parameters": {
+        "stop_loss_price": 212.76,
+        "profit_taking_ladder": [
+          {
+            "target_price": 376.81,
+            "trim_fraction": 0.4
+          },
+          {
+            "target_price": 500.0,
+            "trim_fraction": 0.3
+          }
+        ],
+        "time_stop_sessions": 15,
+        "invalidation_trigger": "Deterioration in robotics/AI testing demand or loss of institutional support."
+      },
+      "analytical_thesis": {
+        "rationale": [
+          "Surging AI demand boosting Q4 earnings",
+          "High institutional ownership at 99.91%"
+        ],
+        "counterarguments": [
+          "Recent price target reduction by Baird",
+          "Neutral options sentiment"
+        ],
+        "hurdle_score_vs_incumbent": 1.15
+      }
+    },
+    {
+      "ticker": "TLN",
+      "action": "TRIM",
+      "target_weight": 0.09,
+      "sector_bucket": "POWER",
+      "forecasts": {
+        "1_session": "NEUTRAL",
+        "5_session": "BULLISH",
+        "20_session": "BULLISH"
+      },
+      "risk_parameters": {
+        "stop_loss_price": 377.17,
+        "profit_taking_ladder": [
+          {
+            "target_price": 458.9,
+            "trim_fraction": 0.4
+          },
+          {
+            "target_price": 560.0,
+            "trim_fraction": 0.3
+          }
+        ],
+        "time_stop_sessions": 15,
+        "invalidation_trigger": "Regulatory pushback on nuclear data center contracts or loss of EMA20 support."
+      },
+      "analytical_thesis": {
+        "rationale": [
+          "Clean nuclear AI power story with AWS contract",
+          "Strong institutional ownership at 113.98%"
+        ],
+        "counterarguments": [
+          "RSI is elevated at 63.66",
+          "Limited upside to mean target (12.16%)"
+        ],
+        "hurdle_score_vs_incumbent": 1.05
+      }
+    },
+    {
+      "ticker": "TSM",
+      "action": "ADD",
+      "target_weight": 0.08,
+      "sector_bucket": "COMPUTE",
+      "forecasts": {
+        "1_session": "BULLISH",
+        "5_session": "BULLISH",
+        "20_session": "BULLISH"
+      },
+      "risk_parameters": {
+        "stop_loss_price": 324.56,
+        "profit_taking_ladder": [
+          {
+            "target_price": 592.09,
+            "trim_fraction": 0.4
+          },
+          {
+            "target_price": 1000.0,
+            "trim_fraction": 0.3
+          }
+        ],
+        "time_stop_sessions": 15,
+        "invalidation_trigger": "Geopolitical escalation or slowdown in global semiconductor demand."
+      },
+      "analytical_thesis": {
+        "rationale": [
+          "66.76% upside to mean target",
+          "Dominant foundry market share with strong gross margins (65.85%)"
+        ],
+        "counterarguments": [
+          "Geopolitical risks in Taiwan",
+          "Low institutional ownership percentage (15.43%)"
+        ],
+        "hurdle_score_vs_incumbent": 1.25
+      }
+    },
+    {
+      "ticker": "VST",
+      "action": "ADD",
+      "target_weight": 0.09,
+      "sector_bucket": "POWER",
+      "forecasts": {
+        "1_session": "BULLISH",
+        "5_session": "BULLISH",
+        "20_session": "BULLISH"
+      },
+      "risk_parameters": {
+        "stop_loss_price": 128.7,
+        "profit_taking_ladder": [
+          {
+            "target_price": 197.83,
+            "trim_fraction": 0.4
+          },
+          {
+            "target_price": 270.0,
+            "trim_fraction": 0.3
+          }
+        ],
+        "time_stop_sessions": 15,
+        "invalidation_trigger": "Failure to execute on nuclear restarts or grid modernization projects."
+      },
+      "analytical_thesis": {
+        "rationale": [
+          "AI data center power demand multi-year catalyst",
+          "Strong bullish call dominance with 3.25 put/call OI ratio"
+        ],
+        "counterarguments": [
+          "Distance to EMA20 is 6.62%",
+          "Regulatory risks in power sector"
+        ],
+        "hurdle_score_vs_incumbent": 1.2
+      }
+    },
+    {
       "ticker": "NVDA",
-      "action": "HOLD",
+      "action": "BUY_NEW",
       "target_weight": 0.1,
       "sector_bucket": "COMPUTE",
       "forecasts": {
@@ -18,72 +240,35 @@
         "20_session": "BULLISH"
       },
       "risk_parameters": {
-        "stop_loss_price": 227.5,
+        "stop_loss_price": 124.24,
         "profit_taking_ladder": [
           {
-            "target_price": 285.0,
-            "trim_fraction": 0.3
+            "target_price": 231.21,
+            "trim_fraction": 0.4
           },
           {
-            "target_price": 328.0,
-            "trim_fraction": 0.4
+            "target_price": 350.0,
+            "trim_fraction": 0.3
           }
         ],
-        "time_stop_sessions": 20,
-        "invalidation_trigger": "Data center capex deceleration below 50% YoY or Blackwell architecture shipment delay."
+        "time_stop_sessions": 15,
+        "invalidation_trigger": "Significant deceleration in hyperscaler AI capex or loss of 124 support."
       },
       "analytical_thesis": {
         "rationale": [
-          "Dominant AI compute monopoly with 74.7% gross margins and 105.9% YoY revenue growth.",
-          "Disciplined valuation at 14.95x forward P/E alongside 71.4% institutional backing led by BlackRock and Vanguard."
+          "Undisputed AI compute monopoly with 74.92% gross margins",
+          "Strong bullish options flow and 63.72% upside to mean target"
         ],
         "counterarguments": [
-          "Potential hyperscaler custom ASIC substitution headwinds in long-tail inference.",
-          "Macro export restrictions tightening on high-performance accelerators."
+          "High absolute valuation",
+          "Potential supply chain constraints"
         ],
-        "hurdle_score_vs_incumbent": 1.45
-      }
-    },
-    {
-      "ticker": "AVGO",
-      "action": "HOLD",
-      "target_weight": 0.09,
-      "sector_bucket": "COMPUTE",
-      "forecasts": {
-        "1_session": "BULLISH",
-        "5_session": "BULLISH",
-        "20_session": "BULLISH"
-      },
-      "risk_parameters": {
-        "stop_loss_price": 351.5,
-        "profit_taking_ladder": [
-          {
-            "target_price": 440.0,
-            "trim_fraction": 0.3
-          },
-          {
-            "target_price": 530.0,
-            "trim_fraction": 0.4
-          }
-        ],
-        "time_stop_sessions": 20,
-        "invalidation_trigger": "Custom silicon ASIC pipeline cancellation or Ethernet networking ASP compression."
-      },
-      "analytical_thesis": {
-        "rationale": [
-          "Premier networking and custom XPU franchise generating 75.5% gross margins and 85.5% YoY revenue growth.",
-          "High conviction options flow with put/call volume ratio of 0.52 and 79.8% institutional concentration."
-        ],
-        "counterarguments": [
-          "Enterprise software integration friction from VMware consolidation.",
-          "Hyperscaler customer concentration risk across top two cloud clients."
-        ],
-        "hurdle_score_vs_incumbent": 1.38
+        "hurdle_score_vs_incumbent": 1.4
       }
     },
     {
       "ticker": "MU",
-      "action": "HOLD",
+      "action": "BUY_NEW",
       "target_weight": 0.09,
       "sector_bucket": "COMPUTE",
       "forecasts": {
@@ -92,289 +277,104 @@
         "20_session": "BULLISH"
       },
       "risk_parameters": {
-        "stop_loss_price": 980.0,
+        "stop_loss_price": 689.55,
         "profit_taking_ladder": [
           {
-            "target_price": 1250.0,
-            "trim_fraction": 0.35
-          },
-          {
-            "target_price": 1530.0,
-            "trim_fraction": 0.35
-          }
-        ],
-        "time_stop_sessions": 20,
-        "invalidation_trigger": "HBM3E pricing breakdown or sudden DRAM capacity glut from legacy transitions."
-      },
-      "analytical_thesis": {
-        "rationale": [
-          "Supercharged memory cycle with 379.3% YoY revenue growth, 80.7% gross margins, and a single-digit forward P/E of 5.14x.",
-          "Strong options sentiment with 0.53 put/call volume ratio and substantial institutional support (79.9%)."
-        ],
-        "counterarguments": [
-          "Historical memory cyclicity and rapid supply-demand inflection sensitivity.",
-          "High ATR requiring wide structural stop distance."
-        ],
-        "hurdle_score_vs_incumbent": 1.42
-      }
-    },
-    {
-      "ticker": "NBIS",
-      "action": "HOLD",
-      "target_weight": 0.08,
-      "sector_bucket": "COMPUTE",
-      "forecasts": {
-        "1_session": "NEUTRAL",
-        "5_session": "BULLISH",
-        "20_session": "BULLISH"
-      },
-      "risk_parameters": {
-        "stop_loss_price": 209.5,
-        "profit_taking_ladder": [
-          {
-            "target_price": 280.0,
+            "target_price": 1298.69,
             "trim_fraction": 0.4
           },
           {
-            "target_price": 340.0,
+            "target_price": 3000.0,
             "trim_fraction": 0.3
           }
         ],
         "time_stop_sessions": 15,
-        "invalidation_trigger": "Gross margin deterioration below 60% or revenue growth decelerating below 100% YoY."
+        "invalidation_trigger": "Memory cycle downturn or failure to maintain HBM market share."
       },
       "analytical_thesis": {
         "rationale": [
-          "Hypergrowth specialized compute infrastructure player printing 454% YoY top-line expansion with 74.3% gross margin.",
-          "Well-anchored technically with RSI at 53.82 and modest 0.41 ATR distance to EMA20."
+          "Exceptional gross margins (84.64%) and forward PE of 3.91",
+          "Strong bullish call dominance and 61.05% upside to mean target"
         ],
         "counterarguments": [
-          "Negative earnings profile with negative forward P/E reflecting heavy capital expenditure phase.",
-          "Short-term put bias in options flow requiring watchful trailing protection."
-        ],
-        "hurdle_score_vs_incumbent": 1.2
-      }
-    },
-    {
-      "ticker": "CEG",
-      "action": "ADD",
-      "target_weight": 0.09,
-      "sector_bucket": "POWER",
-      "forecasts": {
-        "1_session": "BULLISH",
-        "5_session": "BULLISH",
-        "20_session": "BULLISH"
-      },
-      "risk_parameters": {
-        "stop_loss_price": 267.5,
-        "profit_taking_ladder": [
-          {
-            "target_price": 340.0,
-            "trim_fraction": 0.35
-          },
-          {
-            "target_price": 380.0,
-            "trim_fraction": 0.35
-          }
-        ],
-        "time_stop_sessions": 20,
-        "invalidation_trigger": "Regulatory pushback on behind-the-meter nuclear PPA contracts or unexpected plant outage."
-      },
-      "analytical_thesis": {
-        "rationale": [
-          "Premier baseload clean energy provider capturing long-duration power purchase agreements with AI hyperscalers.",
-          "Reasonable forward P/E of 21.9x and high institutional ownership of 83.0% anchored by BlackRock and Vanguard."
-        ],
-        "counterarguments": [
-          "Capital intensity of nuclear life extensions and potential regulatory scrutiny on wholesale grid pricing.",
-          "Lower gross margin profile (22.1%) relative to pure tech infrastructure."
-        ],
-        "hurdle_score_vs_incumbent": 1.28
-      }
-    },
-    {
-      "ticker": "NRG",
-      "action": "HOLD",
-      "target_weight": 0.09,
-      "sector_bucket": "POWER",
-      "forecasts": {
-        "1_session": "BULLISH",
-        "5_session": "BULLISH",
-        "20_session": "BULLISH"
-      },
-      "risk_parameters": {
-        "stop_loss_price": 96.5,
-        "profit_taking_ladder": [
-          {
-            "target_price": 140.0,
-            "trim_fraction": 0.4
-          },
-          {
-            "target_price": 180.0,
-            "trim_fraction": 0.3
-          }
-        ],
-        "time_stop_sessions": 20,
-        "invalidation_trigger": "ERCOT spark spread compression or leverage ratio escalation exceeding covenants."
-      },
-      "analytical_thesis": {
-        "rationale": [
-          "Unmatched power valuation value play at 9.36x forward P/E offering 77.2% analyst upside to mean target.",
-          "Bullish options flow with put/call volume ratio of 0.44 and high institutional base of 95.6%."
-        ],
-        "counterarguments": [
-          "Commodity sensitivity to natural gas fluctuations impacting retail power margins.",
-          "Moderate historical revenue growth at 11.0% YoY."
-        ],
-        "hurdle_score_vs_incumbent": 1.3
-      }
-    },
-    {
-      "ticker": "OKLO",
-      "action": "ADD",
-      "target_weight": 0.08,
-      "sector_bucket": "POWER",
-      "forecasts": {
-        "1_session": "BULLISH",
-        "5_session": "BULLISH",
-        "20_session": "BULLISH"
-      },
-      "risk_parameters": {
-        "stop_loss_price": 32.25,
-        "profit_taking_ladder": [
-          {
-            "target_price": 55.0,
-            "trim_fraction": 0.4
-          },
-          {
-            "target_price": 75.0,
-            "trim_fraction": 0.3
-          }
-        ],
-        "time_stop_sessions": 15,
-        "invalidation_trigger": "NRC license application rejection or extended pre-commercial milestone delays."
-      },
-      "analytical_thesis": {
-        "rationale": [
-          "Leading pure-play fast reactor SMR company with 107.4% upside to analyst mean target.",
-          "Decoupled from overbought momentum (RSI 43.75, trading below EMA20) backed by strong options call dominance (P/C 0.57)."
-        ],
-        "counterarguments": [
-          "Pre-revenue technology stage with elevated developmental execution risk.",
-          "Lower institutional base (47.9%) compared to large-cap utilities."
-        ],
-        "hurdle_score_vs_incumbent": 1.15
-      }
-    },
-    {
-      "ticker": "ISRG",
-      "action": "HOLD",
-      "target_weight": 0.09,
-      "sector_bucket": "ROBOTICS",
-      "forecasts": {
-        "1_session": "BULLISH",
-        "5_session": "BULLISH",
-        "20_session": "BULLISH"
-      },
-      "risk_parameters": {
-        "stop_loss_price": 391.0,
-        "profit_taking_ladder": [
-          {
-            "target_price": 450.0,
-            "trim_fraction": 0.3
-          },
-          {
-            "target_price": 480.0,
-            "trim_fraction": 0.4
-          }
-        ],
-        "time_stop_sessions": 20,
-        "invalidation_trigger": "Da Vinci 5 procedure volume deceleration below 12% YoY or hospital capex budget freeze."
-      },
-      "analytical_thesis": {
-        "rationale": [
-          "Gold standard in medical robotics with irreplaceable recurring razor-and-blade moat and 66.7% gross margins.",
-          "Extreme options smart-money conviction with a 0.11 put/call volume ratio and 89.4% institutional backing."
-        ],
-        "counterarguments": [
-          "Upcoming earnings in 13 days introduces short-term binary volatility.",
-          "Premium forward multiple of 34.1x P/E limits rapid multiple expansion."
+          "Cyclical nature of memory market",
+          "Distance to EMA20 is 7.34%"
         ],
         "hurdle_score_vs_incumbent": 1.35
       }
     },
     {
-      "ticker": "RKLB",
-      "action": "ADD",
+      "ticker": "OKLO",
+      "action": "BUY_NEW",
       "target_weight": 0.09,
-      "sector_bucket": "ROBOTICS",
+      "sector_bucket": "POWER",
       "forecasts": {
         "1_session": "BULLISH",
         "5_session": "BULLISH",
         "20_session": "BULLISH"
       },
       "risk_parameters": {
-        "stop_loss_price": 64.0,
+        "stop_loss_price": 18.71,
         "profit_taking_ladder": [
           {
-            "target_price": 90.0,
-            "trim_fraction": 0.35
-          },
-          {
-            "target_price": 109.0,
-            "trim_fraction": 0.35
-          }
-        ],
-        "time_stop_sessions": 20,
-        "invalidation_trigger": "Neutron hot fire / launch schedule delay past 12 months or Electron cadence failure."
-      },
-      "analytical_thesis": {
-        "rationale": [
-          "End-to-end space robotics and satellite systems provider sustaining 62.0% YoY revenue growth and multi-billion backlog.",
-          "Clean technical consolidation near EMA20 (RSI 52.15) with heavy call accumulation (P/C ratio 0.41)."
-        ],
-        "counterarguments": [
-          "Capital-intensive development of medium-lift Neutron vehicle.",
-          "High forward P/E requiring continued flawless operational execution."
-        ],
-        "hurdle_score_vs_incumbent": 1.25
-      }
-    },
-    {
-      "ticker": "ONDS",
-      "action": "ADD",
-      "target_weight": 0.08,
-      "sector_bucket": "ROBOTICS",
-      "forecasts": {
-        "1_session": "NEUTRAL",
-        "5_session": "BULLISH",
-        "20_session": "BULLISH"
-      },
-      "risk_parameters": {
-        "stop_loss_price": 6.3,
-        "profit_taking_ladder": [
-          {
-            "target_price": 12.0,
+            "target_price": 46.78,
             "trim_fraction": 0.4
           },
           {
-            "target_price": 18.0,
+            "target_price": 100.0,
             "trim_fraction": 0.3
           }
         ],
         "time_stop_sessions": 15,
-        "invalidation_trigger": "Autonomous security drone program cancellations or gross margin drop below 35%."
+        "invalidation_trigger": "Delays in SMR regulatory approvals or loss of key partnerships."
       },
       "analytical_thesis": {
         "rationale": [
-          "Explosive autonomous perimeter robotics growth printing over 10x YoY revenue surge with 167.0% upside to consensus target.",
-          "Extremely bullish options skew (put/call volume ratio 0.24) and constructive base building around $7 support."
+          "113.72% upside to mean target in the SMR space",
+          "Strong bullish options sentiment and clean technicals"
         ],
         "counterarguments": [
-          "Small-cap volatility profile and negative GAAP operating margins.",
-          "Recent minor drawdowns requiring disciplined structural risk bounds."
+          "Pre-revenue/early stage risks",
+          "High volatility with 1.8 rvol_30"
         ],
-        "hurdle_score_vs_incumbent": 1.18
+        "hurdle_score_vs_incumbent": 1.3
+      }
+    },
+    {
+      "ticker": "ALNY",
+      "action": "BUY_NEW",
+      "target_weight": 0.1,
+      "sector_bucket": "BIOTECH",
+      "forecasts": {
+        "1_session": "BULLISH",
+        "5_session": "BULLISH",
+        "20_session": "BULLISH"
+      },
+      "risk_parameters": {
+        "stop_loss_price": 158.76,
+        "profit_taking_ladder": [
+          {
+            "target_price": 284.19,
+            "trim_fraction": 0.4
+          },
+          {
+            "target_price": 410.0,
+            "trim_fraction": 0.3
+          }
+        ],
+        "time_stop_sessions": 15,
+        "invalidation_trigger": "Clinical trial failures or FDA regulatory setbacks."
+      },
+      "analytical_thesis": {
+        "rationale": [
+          "High gross margins (77.28%) and strong institutional backing (105.24%)",
+          "64.87% upside to mean target with strong bullish call dominance"
+        ],
+        "counterarguments": [
+          "High relative volume (5.26) indicates potential volatility",
+          "Biotech sector regulatory risks"
+        ],
+        "hurdle_score_vs_incumbent": 1.35
       }
     }
   ]

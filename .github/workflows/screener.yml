@@ -2,8 +2,8 @@ name: Daily Quantitative Market Screener & Watchlist Updater
 
 on:
   schedule:
-    # 12:00 UTC = 08:00 AM New York (EDT) / 14h00 Paris (CEST) du lundi au vendredi (avant l'ouverture)
-    - cron: '0 12 * * 1-5'
+    # 12:17 UTC = 07:17 New York (EST hiver) / 08:17 (EDT été) / 13:17 Paris (hiver)
+    - cron: '17 12 * * 1-5'
   workflow_dispatch: # Permet de lancer le screener à tout moment depuis GitHub
 
 permissions:
@@ -41,6 +41,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add watchlist.json screener_results.json
           git commit -m "Automated daily watchlist update via quantitative screener [skip ci]" || echo "No changes to commit"
+          git pull --rebase origin main || true
           git push origin main || echo "Nothing to push"
 
       - name: Upload Screener Artifacts

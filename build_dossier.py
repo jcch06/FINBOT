@@ -444,6 +444,29 @@ def build_instruction_dossier(output_file: str = "dossier.json") -> Dict[str, An
     candidate_universe: Dict[str, Dict[str, Any]] = {}
 
     active_universe = get_target_universe()
+
+    # S'assurer que TOUTES les positions actuellement détenues sur Alpaca sont incluses
+    # dans l'analyse (même si elles sont sorties du Top 10 quotidien du screener)
+    held_positions = list(account_context.get("positions", {}).keys())
+    already_listed = {sym for tickers in active_universe.values() for sym in tickers}
+    missing_held = [sym for sym in held_positions if sym not in already_listed]
+    if missing_held:
+        sector_lookup = {}
+        try:
+            from screener import SCREENER_POOL
+            for sec, syms in SCREENER_POOL.items():
+                for s in syms:
+                    sector_lookup[s] = sec
+        except Exception:
+            for sec, syms in DEFAULT_UNIVERSE.items():
+                for s in syms:
+                    sector_lookup[s] = sec
+
+        for sym in missing_held:
+            sec = sector_lookup.get(sym, "HELD_INCUMBENT")
+            active_universe.setdefault(sec, []).append(sym)
+            logger.info(f"Position détenue {sym} ajoutée au dossier pour suivi complet (secteur: {sec}).")
+
     for sector, tickers in active_universe.items():
         candidate_universe[sector] = {}
         for sym in tickers:

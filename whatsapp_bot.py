@@ -267,7 +267,7 @@ def ask_gemini_assistant(user_prompt: str) -> str:
     try:
         from google import genai
         from google.genai import types
-        client = genai.Client(api_key=gemini_key)
+        client = genai.Client(api_key=gemini_key, http_options=types.HttpOptions(api_version="v1beta"))
         target_model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
         response = client.models.generate_content(
             model=target_model,
@@ -356,6 +356,7 @@ def send_whatsapp_push_notification(message: str, to_number: Optional[str] = Non
         target_number = f"whatsapp:{target_number}"
 
     try:
+        logging.getLogger("twilio.http_client").setLevel(logging.WARNING)
         twilio_client = TwilioClient(account_sid, auth_token)
         msg = twilio_client.messages.create(
             body=message,
@@ -365,7 +366,11 @@ def send_whatsapp_push_notification(message: str, to_number: Optional[str] = Non
         logger.info(f"Notification WhatsApp envoyée avec succès (SID: {msg.sid}) à {target_number}")
         return True
     except Exception as e:
-        logger.error(f"Échec de l'envoi de la notification WhatsApp: {e}")
+        err_str = str(e)
+        if "401" in err_str or "Trial account has expired" in err_str:
+            logger.warning("Notification WhatsApp ignorée : compte d'essai Twilio expiré.")
+        else:
+            logger.warning(f"Échec de l'envoi de la notification WhatsApp: {e}")
         return False
 
 
