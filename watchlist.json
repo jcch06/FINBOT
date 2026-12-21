@@ -5,10 +5,10 @@
     "NVDA",
     "SMCI",
     "CLS",
-    "TSM",
     "LRCX",
-    "AVGO",
+    "TSM",
     "AMAT",
+    "AVGO",
     "ORCL"
   ],
   "POWER": [
@@ -17,29 +17,29 @@
     "NNE",
     "UEC",
     "NXE",
-    "LEU",
     "TLN",
+    "LEU",
     "CCJ",
     "SMR",
     "VST"
   ],
   "ROBOTICS": [
-    "ASTS",
     "ONDS",
     "JOBY",
     "LUNR",
     "SERV",
     "AUR",
+    "ASTS",
     "AEVA",
-    "PL",
     "KTOS",
-    "OUST"
+    "PL",
+    "TER"
   ],
   "BIOTECH": [
     "CRSP",
     "RXRX",
-    "PRME",
     "BBIO",
+    "PRME",
     "ARVN",
     "HIMS",
     "IONS",
