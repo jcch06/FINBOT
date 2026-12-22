@@ -1,129 +1,112 @@
 {
-  "account_equity": 93278.12,
+  "account_equity": 93989.81,
   "sector_audit": {
-    "compute_weight": 0.44,
+    "compute_weight": 0.35,
     "power_weight": 0.27,
-    "robotics_weight": 0.07,
-    "biotech_weight": 0.1,
-    "consolidated_ai_datacenter": 0.71,
+    "robotics_weight": 0.17,
+    "biotech_weight": 0.09,
+    "consolidated_ai_datacenter": 0.62,
     "cap_limit": 0.7,
-    "status": "WARNING_OVER_CAP"
+    "status": "PASS"
   },
   "total_orders_generated": 10,
-  "total_buy_notional_usd": 42112.92,
-  "total_sell_notional_usd": 603.76,
-  "net_capital_flow_usd": 41509.16,
-  "alerts": [
-    {
-      "type": "SECTOR_CONCENTRATION_WARNING",
-      "message": "Consolidated Compute + Power exposure is 71.0%, exceeding configured cap of 70.0%."
-    }
-  ],
+  "total_buy_notional_usd": 42263.46,
+  "total_sell_notional_usd": 839.66,
+  "net_capital_flow_usd": 41423.8,
+  "alerts": [],
   "order_tickets": [
     {
       "symbol": "AVGO",
       "side": "SELL",
       "action_origin": "TRIM",
-      "requested_shares": 0.1888,
-      "executed_shares": 0.1888,
-      "estimated_price": 391.05,
-      "estimated_notional_usd": 73.83,
+      "requested_shares": 0.3449,
+      "executed_shares": 0.3449,
+      "estimated_price": 396.92,
+      "estimated_notional_usd": 136.9,
       "order_type": "MARKET",
       "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 9.08% -> 9.00%"
+      "notes": "Weight shift 9.15% -> 9.00%"
     },
     {
       "symbol": "CLS",
       "side": "BUY",
       "action_origin": "ADD",
-      "requested_shares": 9.2481,
-      "executed_shares": 9.2481,
-      "estimated_price": 243.8,
-      "estimated_notional_usd": 2254.69,
+      "requested_shares": 9.6674,
+      "executed_shares": 9.6674,
+      "estimated_price": 242.34,
+      "estimated_notional_usd": 2342.8,
       "order_type": "MARKET",
       "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 5.58% -> 8.00%"
+      "notes": "Weight shift 5.51% -> 8.00%"
     },
     {
       "symbol": "TER",
       "side": "BUY",
       "action_origin": "ADD",
-      "requested_shares": 7.6854,
-      "executed_shares": 7.6854,
-      "estimated_price": 245.48,
-      "estimated_notional_usd": 1886.61,
+      "requested_shares": 12.1653,
+      "executed_shares": 12.1653,
+      "estimated_price": 241.94,
+      "estimated_notional_usd": 2943.27,
       "order_type": "MARKET",
       "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 4.98% -> 7.00%"
+      "notes": "Weight shift 4.87% -> 8.00%"
     },
     {
       "symbol": "TLN",
       "side": "SELL",
       "action_origin": "TRIM",
-      "requested_shares": 1.2952,
-      "executed_shares": 1.2952,
-      "estimated_price": 409.15,
-      "estimated_notional_usd": 529.93,
+      "requested_shares": 1.6732,
+      "executed_shares": 1.6732,
+      "estimated_price": 420.01,
+      "estimated_notional_usd": 702.76,
       "order_type": "MARKET",
       "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 9.57% -> 9.00%"
+      "notes": "Weight shift 9.75% -> 9.00%"
     },
     {
       "symbol": "TSM",
       "side": "BUY",
       "action_origin": "ADD",
-      "requested_shares": 3.8226,
-      "executed_shares": 3.8226,
-      "estimated_price": 355.06,
-      "estimated_notional_usd": 1357.25,
+      "requested_shares": 6.6812,
+      "executed_shares": 6.6812,
+      "estimated_price": 354.3,
+      "estimated_notional_usd": 2367.15,
       "order_type": "MARKET",
       "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 6.54% -> 8.00%"
+      "notes": "Weight shift 6.48% -> 9.00%"
     },
     {
       "symbol": "VST",
       "side": "BUY",
       "action_origin": "ADD",
-      "requested_shares": 8.356,
-      "executed_shares": 8.356,
-      "estimated_price": 139.86,
-      "estimated_notional_usd": 1168.67,
+      "requested_shares": 5.2031,
+      "executed_shares": 5.2031,
+      "estimated_price": 148.74,
+      "estimated_notional_usd": 773.91,
       "order_type": "MARKET",
       "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 7.75% -> 9.00%"
+      "notes": "Weight shift 8.18% -> 9.00%"
     },
     {
       "symbol": "NVDA",
       "side": "BUY",
       "action_origin": "BUY_NEW",
-      "requested_shares": 66.0516,
-      "executed_shares": 66.0516,
-      "estimated_price": 141.22,
-      "estimated_notional_usd": 9327.81,
-      "order_type": "MARKET",
-      "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 0.00% -> 10.00%"
-    },
-    {
-      "symbol": "MU",
-      "side": "BUY",
-      "action_origin": "BUY_NEW",
-      "requested_shares": 10.4109,
-      "executed_shares": 10.4109,
-      "estimated_price": 806.37,
-      "estimated_notional_usd": 8395.04,
+      "requested_shares": 59.8069,
+      "executed_shares": 59.8069,
+      "estimated_price": 141.44,
+      "estimated_notional_usd": 8459.09,
       "order_type": "MARKET",
       "routing": "Alpaca fractional API compatible",
       "notes": "Weight shift 0.00% -> 9.00%"
     },
     {
-      "symbol": "OKLO",
+      "symbol": "ASTS",
       "side": "BUY",
       "action_origin": "BUY_NEW",
-      "requested_shares": 383.5099,
-      "executed_shares": 383.5099,
-      "estimated_price": 21.89,
-      "estimated_notional_usd": 8395.03,
+      "requested_shares": 257.6632,
+      "executed_shares": 257.6632,
+      "estimated_price": 32.83,
+      "estimated_notional_usd": 8459.08,
       "order_type": "MARKET",
       "routing": "Alpaca fractional API compatible",
       "notes": "Weight shift 0.00% -> 9.00%"
@@ -132,13 +115,25 @@
       "symbol": "ALNY",
       "side": "BUY",
       "action_origin": "BUY_NEW",
-      "requested_shares": 54.1151,
-      "executed_shares": 54.1151,
-      "estimated_price": 172.37,
-      "estimated_notional_usd": 9327.82,
+      "requested_shares": 48.8202,
+      "executed_shares": 48.8202,
+      "estimated_price": 173.27,
+      "estimated_notional_usd": 8459.08,
       "order_type": "MARKET",
       "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 0.00% -> 10.00%"
+      "notes": "Weight shift 0.00% -> 9.00%"
+    },
+    {
+      "symbol": "OKLO",
+      "side": "BUY",
+      "action_origin": "BUY_NEW",
+      "requested_shares": 386.6126,
+      "executed_shares": 386.6126,
+      "estimated_price": 21.88,
+      "estimated_notional_usd": 8459.08,
+      "order_type": "MARKET",
+      "routing": "Alpaca fractional API compatible",
+      "notes": "Weight shift 0.00% -> 9.00%"
     }
   ]
 }

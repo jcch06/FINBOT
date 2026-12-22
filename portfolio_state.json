@@ -1,63 +1,63 @@
 {
   "source": "ALPACA_PAPER_API",
-  "total_equity": 93278.12,
+  "total_equity": 93989.81,
   "cash_balance": 52702.52,
-  "cash_ratio": 0.565,
+  "cash_ratio": 0.5607,
   "active_positions_count": 6,
   "positions": {
     "AVGO": {
       "shares": 21.6567,
-      "current_price": 391.05,
-      "market_value_usd": 8468.85,
+      "current_price": 396.92,
+      "market_value_usd": 8595.98,
       "cost_basis_usd": 7833.95,
-      "current_weight": 0.0908,
-      "unrealized_pl_usd": 634.9,
-      "unrealized_pl_pct": 8.1
+      "current_weight": 0.0915,
+      "unrealized_pl_usd": 762.03,
+      "unrealized_pl_pct": 9.73
     },
     "CLS": {
       "shares": 21.36,
-      "current_price": 243.8,
-      "market_value_usd": 5207.57,
+      "current_price": 242.34,
+      "market_value_usd": 5176.38,
       "cost_basis_usd": 5093.29,
-      "current_weight": 0.0558,
-      "unrealized_pl_usd": 114.28,
-      "unrealized_pl_pct": 2.24
+      "current_weight": 0.0551,
+      "unrealized_pl_usd": 83.09,
+      "unrealized_pl_pct": 1.63
     },
     "TER": {
       "shares": 18.9134,
-      "current_price": 245.48,
-      "market_value_usd": 4642.86,
+      "current_price": 241.94,
+      "market_value_usd": 4575.91,
       "cost_basis_usd": 4185.87,
-      "current_weight": 0.0498,
-      "unrealized_pl_usd": 456.99,
-      "unrealized_pl_pct": 10.92
+      "current_weight": 0.0487,
+      "unrealized_pl_usd": 390.04,
+      "unrealized_pl_pct": 9.32
     },
     "TLN": {
       "shares": 21.8134,
-      "current_price": 409.15,
-      "market_value_usd": 8924.95,
+      "current_price": 420.01,
+      "market_value_usd": 9161.85,
       "cost_basis_usd": 7674.85,
-      "current_weight": 0.0957,
-      "unrealized_pl_usd": 1250.1,
-      "unrealized_pl_pct": 16.29
+      "current_weight": 0.0975,
+      "unrealized_pl_usd": 1487.0,
+      "unrealized_pl_pct": 19.38
     },
     "TSM": {
       "shares": 17.1943,
-      "current_price": 355.06,
-      "market_value_usd": 6105.01,
+      "current_price": 354.3,
+      "market_value_usd": 6091.94,
       "cost_basis_usd": 5798.04,
-      "current_weight": 0.0654,
-      "unrealized_pl_usd": 306.97,
-      "unrealized_pl_pct": 5.29
+      "current_weight": 0.0648,
+      "unrealized_pl_usd": 293.91,
+      "unrealized_pl_pct": 5.07
     },
     "VST": {
       "shares": 51.6685,
-      "current_price": 139.86,
-      "market_value_usd": 7226.36,
+      "current_price": 148.74,
+      "market_value_usd": 7685.24,
       "cost_basis_usd": 6709.01,
-      "current_weight": 0.0775,
-      "unrealized_pl_usd": 517.35,
-      "unrealized_pl_pct": 7.71
+      "current_weight": 0.0818,
+      "unrealized_pl_usd": 976.23,
+      "unrealized_pl_pct": 14.55
     }
   }
 }
