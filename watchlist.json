@@ -6,8 +6,8 @@
     "SMCI",
     "CLS",
     "LRCX",
-    "TSM",
     "AMAT",
+    "TSM",
     "AVGO",
     "ORCL"
   ],
@@ -31,9 +31,9 @@
     "AUR",
     "ASTS",
     "AEVA",
-    "KTOS",
+    "TER",
     "PL",
-    "TER"
+    "KTOS"
   ],
   "BIOTECH": [
     "CRSP",
@@ -43,8 +43,8 @@
     "ARVN",
     "HIMS",
     "IONS",
+    "NAUT",
     "EDIT",
-    "ALNY",
-    "ROIV"
+    "ALNY"
   ]
 }
