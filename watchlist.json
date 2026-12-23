@@ -8,8 +8,8 @@
     "LRCX",
     "AMAT",
     "TSM",
-    "AVGO",
-    "ORCL"
+    "ORCL",
+    "AVGO"
   ],
   "POWER": [
     "BE",
@@ -17,34 +17,34 @@
     "NNE",
     "UEC",
     "NXE",
-    "TLN",
     "LEU",
     "CCJ",
     "SMR",
-    "VST"
+    "VST",
+    "ETN"
   ],
   "ROBOTICS": [
     "ONDS",
     "JOBY",
     "LUNR",
+    "ASTS",
     "SERV",
     "AUR",
-    "ASTS",
     "AEVA",
-    "TER",
     "PL",
-    "KTOS"
+    "TER",
+    "OUST"
   ],
   "BIOTECH": [
     "CRSP",
     "RXRX",
-    "BBIO",
     "PRME",
+    "BBIO",
     "ARVN",
     "HIMS",
     "IONS",
     "NAUT",
-    "EDIT",
-    "ALNY"
+    "ALNY",
+    "EDIT"
   ]
 }
