@@ -1,31 +1,18 @@
 {
-  "account_equity": 91962.1,
+  "account_equity": 92125.21,
   "sector_audit": {
-    "compute_weight": 0.352,
-    "power_weight": 0.176,
-    "robotics_weight": 0.176,
-    "biotech_weight": 0.176,
-    "consolidated_ai_datacenter": 0.528,
+    "compute_weight": 0.36,
+    "power_weight": 0.18,
+    "robotics_weight": 0.18,
+    "biotech_weight": 0.16,
+    "consolidated_ai_datacenter": 0.54,
     "cap_limit": 0.7,
     "status": "PASS"
   },
-  "total_orders_generated": 1,
-  "total_buy_notional_usd": 717.73,
+  "total_orders_generated": 0,
+  "total_buy_notional_usd": 0,
   "total_sell_notional_usd": 0,
-  "net_capital_flow_usd": 717.73,
+  "net_capital_flow_usd": 0,
   "alerts": [],
-  "order_tickets": [
-    {
-      "symbol": "ALNY",
-      "side": "BUY",
-      "action_origin": "HOLD",
-      "requested_shares": 4.1533,
-      "executed_shares": 4.1533,
-      "estimated_price": 172.81,
-      "estimated_notional_usd": 717.73,
-      "order_type": "MARKET",
-      "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 8.02% -> 8.80%"
-    }
-  ]
+  "order_tickets": []
 }
