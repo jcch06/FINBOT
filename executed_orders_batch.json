@@ -1,10 +1,10 @@
 {
-  "account_equity": 92125.21,
+  "account_equity": 91684.36,
   "sector_audit": {
     "compute_weight": 0.36,
     "power_weight": 0.18,
-    "robotics_weight": 0.18,
-    "biotech_weight": 0.16,
+    "robotics_weight": 0.17,
+    "biotech_weight": 0.17,
     "consolidated_ai_datacenter": 0.54,
     "cap_limit": 0.7,
     "status": "PASS"
