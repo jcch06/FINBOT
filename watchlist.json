@@ -9,7 +9,7 @@
     "AMAT",
     "TSM",
     "ORCL",
-    "AVGO"
+    "VRT"
   ],
   "POWER": [
     "BE",
@@ -18,8 +18,8 @@
     "UEC",
     "NXE",
     "LEU",
-    "CCJ",
     "TLN",
+    "CCJ",
     "SMR",
     "VST"
   ],
@@ -43,8 +43,8 @@
     "HIMS",
     "ARVN",
     "IONS",
+    "NAUT",
     "ALNY",
-    "EDIT",
-    "NAUT"
+    "EDIT"
   ]
 }
