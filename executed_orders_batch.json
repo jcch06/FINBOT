@@ -1,55 +1,31 @@
 {
-  "account_equity": 90428.69,
+  "account_equity": 88690.6,
   "sector_audit": {
     "compute_weight": 0.36,
-    "power_weight": 0.17,
-    "robotics_weight": 0.18,
+    "power_weight": 0.18,
+    "robotics_weight": 0.17,
     "biotech_weight": 0.17,
-    "consolidated_ai_datacenter": 0.53,
+    "consolidated_ai_datacenter": 0.54,
     "cap_limit": 0.7,
     "status": "PASS"
   },
-  "total_orders_generated": 3,
-  "total_buy_notional_usd": 7234.3,
-  "total_sell_notional_usd": 8423.0,
-  "net_capital_flow_usd": -1188.7,
+  "total_orders_generated": 1,
+  "total_buy_notional_usd": 954.69,
+  "total_sell_notional_usd": 0,
+  "net_capital_flow_usd": 954.69,
   "alerts": [],
   "order_tickets": [
     {
-      "symbol": "CRSP",
-      "side": "SELL",
-      "action_origin": "EXIT",
-      "requested_shares": 185.7823,
-      "executed_shares": 185.7823,
-      "estimated_price": 39.83,
-      "estimated_notional_usd": 7399.71,
-      "order_type": "MARKET",
-      "routing": "Alpaca fractional API compatible",
-      "notes": "Full position liquidation"
-    },
-    {
       "symbol": "VST",
-      "side": "SELL",
-      "action_origin": "TRIM",
-      "requested_shares": 6.9825,
-      "executed_shares": 6.9825,
-      "estimated_price": 146.55,
-      "estimated_notional_usd": 1023.29,
-      "order_type": "MARKET",
-      "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 9.13% -> 8.00%"
-    },
-    {
-      "symbol": "HIMS",
       "side": "BUY",
-      "action_origin": "BUY_NEW",
-      "requested_shares": 574.1504,
-      "executed_shares": 574.1504,
-      "estimated_price": 12.6,
-      "estimated_notional_usd": 7234.3,
+      "action_origin": "HOLD",
+      "requested_shares": 6.7062,
+      "executed_shares": 6.7062,
+      "estimated_price": 142.36,
+      "estimated_notional_usd": 954.69,
       "order_type": "MARKET",
       "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 0.00% -> 8.00%"
+      "notes": "Weight shift 7.92% -> 9.00%"
     }
   ]
 }
