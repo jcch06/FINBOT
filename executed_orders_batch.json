@@ -1,5 +1,5 @@
 {
-  "account_equity": 88690.6,
+  "account_equity": 87464.91,
   "sector_audit": {
     "compute_weight": 0.36,
     "power_weight": 0.18,
@@ -10,22 +10,22 @@
     "status": "PASS"
   },
   "total_orders_generated": 1,
-  "total_buy_notional_usd": 954.69,
+  "total_buy_notional_usd": 544.47,
   "total_sell_notional_usd": 0,
-  "net_capital_flow_usd": 954.69,
+  "net_capital_flow_usd": 544.47,
   "alerts": [],
   "order_tickets": [
     {
-      "symbol": "VST",
+      "symbol": "MU",
       "side": "BUY",
-      "action_origin": "HOLD",
-      "requested_shares": 6.7062,
-      "executed_shares": 6.7062,
-      "estimated_price": 142.36,
-      "estimated_notional_usd": 954.69,
+      "action_origin": "ADD",
+      "requested_shares": 0.8051,
+      "executed_shares": 0.8051,
+      "estimated_price": 676.28,
+      "estimated_notional_usd": 544.47,
       "order_type": "MARKET",
       "routing": "Alpaca fractional API compatible",
-      "notes": "Weight shift 7.92% -> 9.00%"
+      "notes": "Weight shift 8.38% -> 9.00%"
     }
   ]
 }

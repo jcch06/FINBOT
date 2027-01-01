@@ -1,121 +1,84 @@
 {
-  "session_timestamp": "2026-12-31T00:29:06Z",
+  "session_timestamp": "2027-01-01T00:28:22Z",
   "portfolio_summary": {
     "proposed_invested_capital_ratio": 0.88,
     "proposed_cash_ratio": 0.12,
     "active_positions_count": 10,
-    "turnover_intent_ratio": 0.04
+    "turnover_intent_ratio": 0.02
   },
   "allocations": [
+    {
+      "ticker": "MU",
+      "action": "ADD",
+      "target_weight": 0.09,
+      "sector_bucket": "COMPUTE",
+      "forecasts": {
+        "1_session": "BULLISH",
+        "5_session": "BULLISH",
+        "20_session": "BULLISH"
+      },
+      "risk_parameters": {
+        "stop_loss_price": 590.5,
+        "profit_taking_ladder": [
+          {
+            "target_price": 850.0,
+            "trim_fraction": 0.3
+          },
+          {
+            "target_price": 1000.0,
+            "trim_fraction": 0.4
+          }
+        ],
+        "time_stop_sessions": 25,
+        "invalidation_trigger": "HBM contract cancellation or forward P/E expansion above peer median on margin collapse."
+      },
+      "analytical_thesis": {
+        "rationale": [
+          "Exceptional valuation asymmetry with forward P/E of 3.27 and 84.6% gross margin driven by structural HBM supply shortages.",
+          "Revenue growth of 366.3% YoY supported by non-cancellable multi-year hyperscaler contracts through 2026-2027."
+        ],
+        "counterarguments": [
+          "Cyclical memory risk if broader hyperscaler capex digests before next-gen accelerators ramp.",
+          "Macro trade policy headwinds regarding cross-border semiconductor tariffs."
+        ],
+        "hurdle_score_vs_incumbent": 1.45
+      }
+    },
     {
       "ticker": "NVDA",
       "action": "HOLD",
       "target_weight": 0.09,
       "sector_bucket": "COMPUTE",
       "forecasts": {
-        "1_session": "BULLISH",
+        "1_session": "NEUTRAL",
         "5_session": "BULLISH",
         "20_session": "BULLISH"
       },
       "risk_parameters": {
-        "stop_loss_price": 122.66,
+        "stop_loss_price": 121.45,
         "profit_taking_ladder": [
           {
             "target_price": 175.0,
-            "trim_fraction": 0.4
+            "trim_fraction": 0.35
           },
           {
-            "target_price": 220.0,
-            "trim_fraction": 0.3
+            "target_price": 210.0,
+            "trim_fraction": 0.35
           }
         ],
-        "time_stop_sessions": 25,
-        "invalidation_trigger": "Data center compute demand deceleration or gross margin contraction below 70.0%."
+        "time_stop_sessions": 20,
+        "invalidation_trigger": "Data center revenue deceleration below 40% YoY or CUDA ecosystem moat erosion."
       },
       "analytical_thesis": {
         "rationale": [
-          "Dominant AI compute architecture with 103.2% YoY revenue growth and 74.92% gross margin at an attractive 8.21 forward P/E.",
-          "Strong institutional options flow with Put/Call volume ratio at 0.53 and 71.94% institutional ownership."
+          "Dominant full-stack compute platform trading at a modest 8.1 forward P/E with 74.9% gross margins and 103% YoY revenue growth.",
+          "Institutional surveillance confirms massive backing (71.9% institutional ownership) and solid options sentiment with 0.64 P/C ratio."
         ],
         "counterarguments": [
-          "Potential hyperscaler custom silicon transition (ASIC penetration).",
-          "Export restriction headlines causing periodic cyclical volatility."
+          "Customer concentration among tier-1 cloud service providers pursuing internal ASIC designs.",
+          "Short-term consolidation below 50-day moving average ($160.82)."
         ],
-        "hurdle_score_vs_incumbent": 1.45
-      }
-    },
-    {
-      "ticker": "MU",
-      "action": "HOLD",
-      "target_weight": 0.09,
-      "sector_bucket": "COMPUTE",
-      "forecasts": {
-        "1_session": "BULLISH",
-        "5_session": "BULLISH",
-        "20_session": "BULLISH"
-      },
-      "risk_parameters": {
-        "stop_loss_price": 605.08,
-        "profit_taking_ladder": [
-          {
-            "target_price": 850.0,
-            "trim_fraction": 0.4
-          },
-          {
-            "target_price": 1100.0,
-            "trim_fraction": 0.3
-          }
-        ],
-        "time_stop_sessions": 30,
-        "invalidation_trigger": "HBM contract cancellation or DRAM spot pricing collapse breaking the structural memory supercycle thesis."
-      },
-      "analytical_thesis": {
-        "rationale": [
-          "Extraordinary fundamental metrics featuring 366.3% YoY revenue growth, 84.64% gross margin, and single-digit forward P/E of 3.36.",
-          "$22B in non-cancellable HBM contracts through 2026 provides multi-year revenue visibility with consensus Strong Buy."
-        ],
-        "counterarguments": [
-          "Historical memory industry boom-bust cyclicality.",
-          "High ATR ($51.74) requires wide stop risk discipline."
-        ],
-        "hurdle_score_vs_incumbent": 1.5
-      }
-    },
-    {
-      "ticker": "AVGO",
-      "action": "HOLD",
-      "target_weight": 0.09,
-      "sector_bucket": "COMPUTE",
-      "forecasts": {
-        "1_session": "BULLISH",
-        "5_session": "BULLISH",
-        "20_session": "BULLISH"
-      },
-      "risk_parameters": {
-        "stop_loss_price": 364.75,
-        "profit_taking_ladder": [
-          {
-            "target_price": 450.0,
-            "trim_fraction": 0.4
-          },
-          {
-            "target_price": 520.0,
-            "trim_fraction": 0.3
-          }
-        ],
-        "time_stop_sessions": 25,
-        "invalidation_trigger": "AI networking/switching demand cliff or custom XPU engagement cancellation by tier-1 hyperscalers."
-      },
-      "analytical_thesis": {
-        "rationale": [
-          "Enterprise and AI networking market leader exhibiting 96.7% YoY growth with 74.15% gross margin and 12.78 forward P/E.",
-          "Strong options sentiment with Call volume dominating P/C ratio at 0.60 and high institutional backing (79.55%)."
-        ],
-        "counterarguments": [
-          "Recent momentum has pushed RSI to 62.59, requiring trailing stops near EMA20 support.",
-          "Integration risks from large enterprise software acquisitions."
-        ],
-        "hurdle_score_vs_incumbent": 1.38
+        "hurdle_score_vs_incumbent": 1.35
       }
     },
     {
@@ -129,104 +92,67 @@
         "20_session": "BULLISH"
       },
       "risk_parameters": {
-        "stop_loss_price": 316.61,
+        "stop_loss_price": 315.0,
         "profit_taking_ladder": [
           {
             "target_price": 420.0,
-            "trim_fraction": 0.4
+            "trim_fraction": 0.3
           },
           {
-            "target_price": 530.0,
-            "trim_fraction": 0.3
+            "target_price": 500.0,
+            "trim_fraction": 0.4
           }
         ],
         "time_stop_sessions": 20,
-        "invalidation_trigger": "Advanced node (3nm/2nm) utilization dropping below 80.0% or geopolitical disruption of fabrication capacity."
+        "invalidation_trigger": "Sub-55% gross margin guidance or significant capex delays in leading-edge 2nm/3nm fab nodes."
       },
       "analytical_thesis": {
         "rationale": [
-          "Irreplaceable foundry monopoly controlling global advanced node capacity; 50.9% revenue growth and 65.85% gross margins.",
-          "Strong bullish options posture (P/C volume 0.53) ahead of upcoming earnings catalyst on 2027-01-14."
+          "Indispensable global foundry monopoly with 65.8% gross margins and strong bullish call dominance (0.49 P/C ratio).",
+          "Upcoming catalyst in 13 days with earnings expected to confirm expanding packaging and advanced node capacity."
         ],
         "counterarguments": [
-          "Geopolitical headline sensitivity surrounding cross-strait relations.",
-          "Substantial ongoing CapEx requirements for overseas fab buildouts."
+          "Geopolitical cross-strait risk overhang on valuation multiples.",
+          "High capital expenditure intensity required to deploy overseas capacity in the US and Europe."
         ],
         "hurdle_score_vs_incumbent": 1.4
       }
     },
     {
-      "ticker": "TER",
+      "ticker": "AVGO",
       "action": "HOLD",
       "target_weight": 0.09,
-      "sector_bucket": "ROBOTICS",
+      "sector_bucket": "COMPUTE",
       "forecasts": {
         "1_session": "BULLISH",
         "5_session": "BULLISH",
         "20_session": "BULLISH"
       },
       "risk_parameters": {
-        "stop_loss_price": 189.37,
+        "stop_loss_price": 358.5,
         "profit_taking_ladder": [
           {
-            "target_price": 275.0,
-            "trim_fraction": 0.4
+            "target_price": 440.0,
+            "trim_fraction": 0.35
           },
           {
-            "target_price": 350.0,
-            "trim_fraction": 0.3
+            "target_price": 490.0,
+            "trim_fraction": 0.35
           }
         ],
         "time_stop_sessions": 25,
-        "invalidation_trigger": "System-on-chip automated test equipment order cancellations or Universal Robots cobot bookings stalling."
+        "invalidation_trigger": "Deceleration in custom AI ASIC engagements or VMware software ARR renewal headwinds."
       },
       "analytical_thesis": {
         "rationale": [
-          "Leading exposure to semiconductor automated testing for advanced AI processors combined with industrial collaborative robotics.",
-          "Superior fundamentals with 59.32% gross margin, 69.8% YoY growth, 17.86 forward P/E, and near-universal 99.86% institutional ownership."
+          "Leader in custom XPU acceleration and networking silicon with 74.1% gross margin and 96.7% YoY revenue growth.",
+          "Technically strong trading above both 20 EMA and 50 SMA with moderate bullish options positioning."
         ],
         "counterarguments": [
-          "Industrial automation demand soft spots in non-semiconductor industrial manufacturing segments.",
-          "Earnings coming up in 27 days creating near-term implied volatility expansion."
+          "Relatively tight upside to consensus mean price target (29.8%).",
+          "Integration friction and enterprise licensing pushback on VMware renewals."
         ],
-        "hurdle_score_vs_incumbent": 1.35
-      }
-    },
-    {
-      "ticker": "ALNY",
-      "action": "HOLD",
-      "target_weight": 0.09,
-      "sector_bucket": "BIOTECH",
-      "forecasts": {
-        "1_session": "NEUTRAL",
-        "5_session": "BULLISH",
-        "20_session": "BULLISH"
-      },
-      "risk_parameters": {
-        "stop_loss_price": 161.8,
-        "profit_taking_ladder": [
-          {
-            "target_price": 215.0,
-            "trim_fraction": 0.4
-          },
-          {
-            "target_price": 260.0,
-            "trim_fraction": 0.3
-          }
-        ],
-        "time_stop_sessions": 30,
-        "invalidation_trigger": "AMVUTTRA clinical label expansion setback or RNAi delivery platform safety signal."
-      },
-      "analytical_thesis": {
-        "rationale": [
-          "Commercial RNAi therapeutics pioneer delivering 77.28% gross margin, forward P/E of 16.40, and 64.35% consensus price target upside.",
-          "Institutional ownership exceeds 100% (105.17%) with heavy accumulation from Capital World, FMR, and Blackrock, backed by bullish P/C 0.46."
-        ],
-        "counterarguments": [
-          "Competitive pipeline developments in transthyretin amyloidosis from rival genetic medicine modalities.",
-          "Revenue growth currently moderate at 16.7% YoY while awaiting pipeline commercialization scaling."
-        ],
-        "hurdle_score_vs_incumbent": 1.3
+        "hurdle_score_vs_incumbent": 1.25
       }
     },
     {
@@ -235,35 +161,35 @@
       "target_weight": 0.09,
       "sector_bucket": "POWER",
       "forecasts": {
-        "1_session": "BULLISH",
+        "1_session": "NEUTRAL",
         "5_session": "BULLISH",
         "20_session": "BULLISH"
       },
       "risk_parameters": {
-        "stop_loss_price": 132.48,
+        "stop_loss_price": 128.8,
         "profit_taking_ladder": [
           {
             "target_price": 175.0,
-            "trim_fraction": 0.4
+            "trim_fraction": 0.35
           },
           {
-            "target_price": 215.0,
-            "trim_fraction": 0.3
+            "target_price": 210.0,
+            "trim_fraction": 0.35
           }
         ],
-        "time_stop_sessions": 25,
-        "invalidation_trigger": "FERC regulatory pushback against data center co-location power purchase agreements or ERCOT capacity price collapse."
+        "time_stop_sessions": 20,
+        "invalidation_trigger": "Regulatory intervention blocking long-term co-located PPA agreements with hyperscaler data centers."
       },
       "analytical_thesis": {
         "rationale": [
-          "Premier independent power producer contracted directly to AI hyperscalers with 41.52% gross margin and low 14.49 forward P/E.",
-          "Cash generative nuclear and gas fleet benefiting from secular AI data center baseload electricity demand growth."
+          "Premier baseload generation beneficiary of AI data center power demand with a cheap 14.1 forward P/E and 41.5% gross margin.",
+          "Constructive technical consolidation holding above 50 SMA ($133.79) with 88.4% institutional backing."
         ],
         "counterarguments": [
-          "Short-term options flow shows bearish put skew (P/C 1.57) reflecting near-term hedging after recent price strength.",
-          "Wholesale power price volatility dependent on seasonal weather conditions."
+          "Wholesale capacity pricing volatility across PJM and ERCOT interconnection queues.",
+          "Regulatory review of behind-the-meter colocation contracts."
         ],
-        "hurdle_score_vs_incumbent": 1.25
+        "hurdle_score_vs_incumbent": 1.3
       }
     },
     {
@@ -277,10 +203,10 @@
         "20_session": "BULLISH"
       },
       "risk_parameters": {
-        "stop_loss_price": 16.45,
+        "stop_loss_price": 16.3,
         "profit_taking_ladder": [
           {
-            "target_price": 28.0,
+            "target_price": 30.0,
             "trim_fraction": 0.4
           },
           {
@@ -289,55 +215,55 @@
           }
         ],
         "time_stop_sessions": 30,
-        "invalidation_trigger": "NRC regulatory refusal or critical timeline delay on Aurora fast fission reactor licensing."
+        "invalidation_trigger": "NRC license application rejection or fatal project deployment milestone delays."
       },
       "analytical_thesis": {
         "rationale": [
-          "High-beta advanced fission play positioned to satisfy multi-gigawatt clean power commitments for hyper-scale AI campuses with 140.5% analyst upside.",
-          "Strong balance sheet liquidity with $2.5B+ reserves and technical consolidation above key support around $19."
+          "High-beta advanced fission SMR pioneer with strong institutional sponsorship (Mirae, Van Eck, Blackrock).",
+          "Consensus upside of 143.1% to mean target ($46.78) supported by massive forward demand for dedicated zero-carbon 24/7 power."
         ],
         "counterarguments": [
-          "Pre-commercial revenue profile carries regulatory and execution timeline uncertainty.",
-          "Negative forward earnings (-16.47 P/E) reliant on milestones rather than current operating cash flows."
+          "Pre-commercial revenue profile carries regulatory execution uncertainty.",
+          "Ongoing price drift below 50-day SMA ($22.07) requiring strict stop-loss adherence."
         ],
         "hurdle_score_vs_incumbent": 1.15
       }
     },
     {
-      "ticker": "HIMS",
+      "ticker": "TER",
       "action": "HOLD",
-      "target_weight": 0.08,
-      "sector_bucket": "BIOTECH",
+      "target_weight": 0.09,
+      "sector_bucket": "ROBOTICS",
       "forecasts": {
-        "1_session": "NEUTRAL",
+        "1_session": "BULLISH",
         "5_session": "BULLISH",
         "20_session": "BULLISH"
       },
       "risk_parameters": {
-        "stop_loss_price": 10.79,
+        "stop_loss_price": 188.4,
         "profit_taking_ladder": [
           {
-            "target_price": 16.5,
-            "trim_fraction": 0.4
+            "target_price": 275.0,
+            "trim_fraction": 0.35
           },
           {
-            "target_price": 21.0,
-            "trim_fraction": 0.3
+            "target_price": 330.0,
+            "trim_fraction": 0.35
           }
         ],
         "time_stop_sessions": 20,
-        "invalidation_trigger": "Regulatory restrictions on compounded GLP-1 offerings or sharp deceleration in active subscriber retention."
+        "invalidation_trigger": "Cancellation of major semiconductor test platform orders or collaborative robotics gross margin compression below 45%."
       },
       "analytical_thesis": {
         "rationale": [
-          "Deeply oversold technical condition (RSI 29.88, dist to EMA20 -1.86 ATR) sitting near major structural price support.",
-          "Extraordinary smart-money call skew with Put/Call volume ratio at 0.13, alongside 48.6% YoY growth and 64.81% gross margin."
+          "Dual tailwind in complex AI accelerator test systems and Universal Robots industrial cobot automation.",
+          "Overwhelming options market call dominance (0.22 put/call volume ratio) and 99.9% institutional ownership."
         ],
         "counterarguments": [
-          "Regulatory headline risks surrounding compounding pharmacy operations.",
-          "Elevated forward P/E of 40.97 demands sustained subscription expansion."
+          "Automotive test segment weakness could drag overall operating margins.",
+          "Shares currently trading 6% below 20 EMA, requiring technical reclamation."
         ],
-        "hurdle_score_vs_incumbent": 1.2
+        "hurdle_score_vs_incumbent": 1.3
       }
     },
     {
@@ -351,10 +277,10 @@
         "20_session": "BULLISH"
       },
       "risk_parameters": {
-        "stop_loss_price": 20.18,
+        "stop_loss_price": 19.95,
         "profit_taking_ladder": [
           {
-            "target_price": 35.0,
+            "target_price": 36.0,
             "trim_fraction": 0.4
           },
           {
@@ -363,18 +289,92 @@
           }
         ],
         "time_stop_sessions": 25,
-        "invalidation_trigger": "Failure of BlueBird satellite orbital deployment or critical launch vehicle delay beyond 2027."
+        "invalidation_trigger": "Launch schedule failure or delay in BlueBird satellite constellation commercial activation beyond 2026."
       },
       "analytical_thesis": {
         "rationale": [
-          "Monopolistic position in space-based cellular broadband directly to standard smartphones with commercial partnerships including AT&T and Verizon.",
-          "Massive analyst target upside of 111.68% ($53.32 consensus) with healthy call options support (P/C 0.72) and key launch catalysts in play."
+          "First-mover space-based cellular broadband with strategic backing from AT&T, Verizon, Rakuten, and US defense contracts.",
+          "Bullish options flow (0.52 put/call volume ratio) with 110.1% upside to mean analyst target ($52.16)."
         ],
         "counterarguments": [
-          "High portfolio unrealized drawdown requires rigorous adherence to the $20.18 hard stop.",
-          "Pre-commercial satellite constellation CapEx burn before commercial subscription revenue ramps."
+          "High launch capex and potential dilutive equity offerings if constellation buildout slows.",
+          "Recent price correction from $30 resistance testing lower support bands."
         ],
-        "hurdle_score_vs_incumbent": 1.15
+        "hurdle_score_vs_incumbent": 1.2
+      }
+    },
+    {
+      "ticker": "ALNY",
+      "action": "HOLD",
+      "target_weight": 0.09,
+      "sector_bucket": "BIOTECH",
+      "forecasts": {
+        "1_session": "BULLISH",
+        "5_session": "BULLISH",
+        "20_session": "BULLISH"
+      },
+      "risk_parameters": {
+        "stop_loss_price": 159.8,
+        "profit_taking_ladder": [
+          {
+            "target_price": 220.0,
+            "trim_fraction": 0.35
+          },
+          {
+            "target_price": 260.0,
+            "trim_fraction": 0.35
+          }
+        ],
+        "time_stop_sessions": 20,
+        "invalidation_trigger": "Amvuttra label expansion setback or severe competitive erosion in ATTR-CM from oral stabilizers."
+      },
+      "analytical_thesis": {
+        "rationale": [
+          "Profitable RNAi market leader with pristine 77.3% gross margins and 16.2 forward P/E.",
+          "Exceptionally high institutional conviction at 105.2% ownership and tight consolidation around 20 EMA ($171.53)."
+        ],
+        "counterarguments": [
+          "Growth rate moderated to 16.7% YoY following guidance revision in secondary markets.",
+          "Regulatory pricing pressure on chronic specialty therapies."
+        ],
+        "hurdle_score_vs_incumbent": 1.25
+      }
+    },
+    {
+      "ticker": "HIMS",
+      "action": "HOLD",
+      "target_weight": 0.08,
+      "sector_bucket": "BIOTECH",
+      "forecasts": {
+        "1_session": "BULLISH",
+        "5_session": "BULLISH",
+        "20_session": "BULLISH"
+      },
+      "risk_parameters": {
+        "stop_loss_price": 10.5,
+        "profit_taking_ladder": [
+          {
+            "target_price": 16.5,
+            "trim_fraction": 0.4
+          },
+          {
+            "target_price": 21.0,
+            "trim_fraction": 0.3
+          }
+        ],
+        "time_stop_sessions": 20,
+        "invalidation_trigger": "FDA policy change restricting personalized compounding or decelerating subscriber growth below 25% YoY."
+      },
+      "analytical_thesis": {
+        "rationale": [
+          "Deeply oversold technical setup (RSI 28.53) combined with strong 48.6% revenue growth and 64.8% gross margins.",
+          "Smart money accumulation highlighted by aggressive call buying (0.40 put/call volume ratio) pointing to an imminent relief rally."
+        ],
+        "counterarguments": [
+          "Compounded GLP-1 regulatory uncertainty if branded drug shortage resolves.",
+          "Customer acquisition costs increasing on paid digital channels."
+        ],
+        "hurdle_score_vs_incumbent": 1.18
       }
     }
   ]
